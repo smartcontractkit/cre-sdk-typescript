@@ -2,7 +2,7 @@ import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { $ } from 'bun'
-import { parseCompileCliArgs, skipTypeChecksFlag } from './compile-cli-args'
+import { noMinifyFlag, parseCompileCliArgs, skipTypeChecksFlag } from './compile-cli-args'
 import { assertWorkflowTypecheck } from './typecheck-workflow'
 import { checkWorkflowDeterminism, printDeterminismWarnings } from './validate-workflow-determinism'
 import { assertWorkflowRuntimeCompatibility } from './validate-workflow-runtime-compat'
@@ -10,15 +10,19 @@ import { wrapWorkflowCode } from './workflow-wrapper'
 
 type CompileToJsOptions = {
 	skipTypeChecks?: boolean
+	minify?: boolean
 }
 
 const printUsage = () => {
-	console.error(`Usage: bun compile:ts-to-js <path-to-file> [output-file] [${skipTypeChecksFlag}]`)
+	console.error(
+		`Usage: bun compile:ts-to-js <path-to-file> [output-file] [${skipTypeChecksFlag}] [${noMinifyFlag}]`,
+	)
 	console.error('Example:')
 	console.error('  bun compile:ts-to-js src/tests/foo.ts dist/tests/foo.bundle.js')
 	console.error(
 		`  bun compile:ts-to-js src/tests/foo.ts dist/tests/foo.bundle.js ${skipTypeChecksFlag}`,
 	)
+	console.error(`  bun compile:ts-to-js src/tests/foo.ts dist/tests/foo.bundle.js ${noMinifyFlag}`)
 }
 
 export const main = async (
@@ -29,17 +33,25 @@ export const main = async (
 	let parsedInputPath: string | undefined
 	let parsedOutputPath: string | undefined
 	let parsedSkipTypeChecks = false
+	let parsedMinify = true
 
-	if (tsFilePath != null || outputFilePath != null || options?.skipTypeChecks != null) {
+	if (
+		tsFilePath != null ||
+		outputFilePath != null ||
+		options?.skipTypeChecks != null ||
+		options?.minify != null
+	) {
 		parsedInputPath = tsFilePath
 		parsedOutputPath = outputFilePath
 		parsedSkipTypeChecks = options?.skipTypeChecks ?? false
+		parsedMinify = options?.minify ?? true
 	} else {
 		try {
 			const parsed = parseCompileCliArgs(process.argv.slice(3))
 			parsedInputPath = parsed.inputPath
 			parsedOutputPath = parsed.outputPath
 			parsedSkipTypeChecks = parsed.skipTypeChecks
+			parsedMinify = parsed.minify
 		} catch (error) {
 			console.error(error instanceof Error ? error.message : error)
 			printUsage()
@@ -68,6 +80,7 @@ export const main = async (
 		}
 	}
 	console.info(`📁 Using input file: ${resolvedInput}`)
+	console.info(`🎛️  Minify: ${parsedMinify ? 'on' : 'off'}`)
 
 	// If no explicit output path → same dir, swap extension to .js
 	const resolvedOutput =
@@ -108,7 +121,11 @@ export const main = async (
 		}
 
 		// Bundle into the final file (overwrite)
-		await $`bun build ${resolvedOutput} --bundle --outfile=${resolvedOutput}`
+		if (parsedMinify) {
+			await $`bun build ${resolvedOutput} --bundle --minify --outfile=${resolvedOutput}`
+		} else {
+			await $`bun build ${resolvedOutput} --bundle --outfile=${resolvedOutput}`
+		}
 
 		console.info(`✅ Built: ${resolvedOutput}`)
 		return resolvedOutput
