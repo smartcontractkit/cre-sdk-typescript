@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { main as compileToJs } from './compile-to-js'
 import { WorkflowTypecheckError } from './typecheck-workflow'
@@ -86,5 +86,37 @@ describe('compile-to-js typecheck behavior', () => {
 			expect(result).toEqual(output)
 			expect(existsSync(output)).toBeTrue()
 		}
+	})
+})
+
+describe('compile-to-js minification behavior', () => {
+	test('minifies by default and keeps readable output with minify false', async () => {
+		const entry = writeTemp(
+			'src/workflow.ts',
+			[
+				'function veryLongLocalFunctionName(value: number) {',
+				'	console.log(value)',
+				'	return value',
+				'}',
+				'export function main() {',
+				'	veryLongLocalFunctionName(1)',
+				'	return veryLongLocalFunctionName(2)',
+				'}',
+			].join('\n'),
+		)
+		const minifiedOutput = path.join(tempDir, 'dist/workflow.min.js')
+		const readableOutput = path.join(tempDir, 'dist/workflow.readable.js')
+
+		await compileToJs(entry, minifiedOutput, { skipTypeChecks: true })
+		await compileToJs(entry, readableOutput, { skipTypeChecks: true, minify: false })
+
+		const minified = readFileSync(minifiedOutput, 'utf-8')
+		const readable = readFileSync(readableOutput, 'utf-8')
+
+		expect(readable).toContain('veryLongLocalFunctionName')
+		expect(minified).not.toContain('veryLongLocalFunctionName')
+		expect(minified.length).toBeLessThan(readable.length)
+		expect(minified).toMatch(/export\s*\{[^}]*\bmain\b/)
+		expect(readable).toMatch(/export\s*\{[^}]*\bmain\b/)
 	})
 })

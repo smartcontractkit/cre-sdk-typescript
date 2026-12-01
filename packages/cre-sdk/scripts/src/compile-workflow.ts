@@ -2,19 +2,20 @@ import { existsSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { parseCompileFlags } from '@chainlink/cre-sdk-javy-plugin/scripts/parse-compile-flags'
-import { parseCompileCliArgs, skipTypeChecksFlag } from './compile-cli-args'
+import { noMinifyFlag, parseCompileCliArgs, skipTypeChecksFlag } from './compile-cli-args'
 import { main as compileToJs } from './compile-to-js'
 import { main as compileToWasm } from './compile-to-wasm'
 
 type CompileWorkflowOptions = {
 	skipTypeChecks?: boolean
+	minify?: boolean
 	creExports?: string[]
 	plugin?: string | null
 }
 
 const printUsage = () => {
 	console.error(
-		`Usage: bun compile:workflow [--plugin <path>] [--cre-exports <crate-dir>]... <path/to/workflow.ts> [path/to/output.wasm] [${skipTypeChecksFlag}]`,
+		`Usage: bun compile:workflow [--plugin <path>] [--cre-exports <crate-dir>]... <path/to/workflow.ts> [path/to/output.wasm] [${skipTypeChecksFlag}] [${noMinifyFlag}]`,
 	)
 	console.error('Examples:')
 	console.error('  bun compile:workflow src/standard_tests/secrets/test.ts')
@@ -23,6 +24,9 @@ const printUsage = () => {
 	)
 	console.error(
 		`  bun compile:workflow src/standard_tests/secrets/test.ts .temp/standard_tests/secrets/test.wasm ${skipTypeChecksFlag}`,
+	)
+	console.error(
+		`  bun compile:workflow src/standard_tests/secrets/test.ts .temp/standard_tests/secrets/test.wasm ${noMinifyFlag}`,
 	)
 }
 
@@ -34,6 +38,7 @@ export const main = async (
 	let parsedInputPath: string | undefined
 	let parsedOutputPath: string | undefined
 	let parsedSkipTypeChecks = false
+	let parsedMinify = true
 	let parsedCreExports: string[] = []
 	let parsedPlugin: string | null = null
 
@@ -41,6 +46,7 @@ export const main = async (
 		parsedInputPath = inputFile
 		parsedOutputPath = outputWasmFile
 		parsedSkipTypeChecks = options?.skipTypeChecks ?? false
+		parsedMinify = options?.minify ?? true
 		parsedCreExports = options?.creExports ?? []
 		parsedPlugin = options?.plugin !== undefined ? options.plugin : null
 	} else {
@@ -51,6 +57,7 @@ export const main = async (
 			parsedInputPath = parsed.inputPath
 			parsedOutputPath = parsed.outputPath
 			parsedSkipTypeChecks = parsed.skipTypeChecks
+			parsedMinify = parsed.minify
 			parsedCreExports = creExports
 			parsedPlugin = plugin
 		} catch (error) {
@@ -97,7 +104,10 @@ export const main = async (
 	}
 
 	console.info('📦 Step 1: Compiling JS...')
-	await compileToJs(resolvedInput, resolvedJsOutput, { skipTypeChecks: parsedSkipTypeChecks })
+	await compileToJs(resolvedInput, resolvedJsOutput, {
+		skipTypeChecks: parsedSkipTypeChecks,
+		minify: parsedMinify,
+	})
 
 	console.info('\n🔨 Step 2: Compiling to WASM...')
 	await compileToWasm(resolvedJsOutput, resolvedWasmOutput, parsedCreExports, parsedPlugin)
