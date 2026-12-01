@@ -8,6 +8,7 @@ describe('parseCompileCliArgs', () => {
 			inputPath: 'src/workflow.ts',
 			outputPath: 'dist/workflow.wasm',
 			skipTypeChecks: false,
+			minify: true,
 		})
 	})
 
@@ -17,6 +18,32 @@ describe('parseCompileCliArgs', () => {
 			inputPath: 'src/workflow.ts',
 			outputPath: undefined,
 			skipTypeChecks: true,
+			minify: true,
+		})
+	})
+
+	test('parses --no-minify flag', () => {
+		const parsed = parseCompileCliArgs(['src/workflow.ts', '--no-minify'])
+		expect(parsed).toEqual({
+			inputPath: 'src/workflow.ts',
+			outputPath: undefined,
+			skipTypeChecks: false,
+			minify: false,
+		})
+	})
+
+	test('parses both flags in any order', () => {
+		expect(parseCompileCliArgs(['--no-minify', 'src/workflow.ts', '--skip-type-checks'])).toEqual({
+			inputPath: 'src/workflow.ts',
+			outputPath: undefined,
+			skipTypeChecks: true,
+			minify: false,
+		})
+		expect(parseCompileCliArgs(['--skip-type-checks', 'src/workflow.ts', '--no-minify'])).toEqual({
+			inputPath: 'src/workflow.ts',
+			outputPath: undefined,
+			skipTypeChecks: true,
+			minify: false,
 		})
 	})
 

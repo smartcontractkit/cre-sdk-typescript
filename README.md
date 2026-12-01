@@ -227,6 +227,25 @@ $ cre compile src/bad-workflow.ts --skip-type-checks
 
 Under the hood, the SDK's `cre-compile` binary (`bin/cre-compile.ts`) parses the flag and passes it through the compilation pipeline. The flag controls whether `assertWorkflowTypecheck()` runs, while `assertWorkflowRuntimeCompatibility()` always executes regardless. The CRE CLI invokes this binary, so the flag semantics are identical whether you run `cre compile --skip-type-checks` or call the SDK's compilation API directly.
 
+### JS Minification
+
+Workflow builds minify the bundled JavaScript by default. Minification typically reduces the raw WASM by 15-20%.
+
+Use `--no-minify` when you need readable generated JavaScript, full function names in stack traces, or byte-stable output with the same SDK and Bun versions:
+
+```bash
+bun x cre-compile src/workflow.ts dist/workflow.wasm --no-minify
+```
+
+The CRE CLI exposes the same flag on `cre workflow build`, `simulate`, `deploy`, and `hash`:
+
+```bash
+cre workflow build ./my-workflow --no-minify
+```
+
+Minification changes the WASM bytes. The workflow ID is derived from the compressed WASM, so the first rebuild after upgrading to a minifying SDK gets a new workflow ID. A deploy with the same tag updates the existing workflow in place.
+
+
 ### Disabling Type Restrictions (Monorepos)
 
 Importing `@chainlink/cre-sdk` applies the type restrictions to **every file in your TypeScript project**, not just workflow files. That's the right default for a workflow-only project, but it breaks projects that typecheck the workflow alongside Node.js tooling (deploy scripts, config generators, tests).
