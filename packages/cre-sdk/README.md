@@ -68,6 +68,14 @@ If you need to compile despite TypeScript errors, pass `--skip-type-checks`:
 bun x cre-compile src/workflow.ts dist/workflow.wasm --skip-type-checks
 ```
 
+Workflow builds minify the bundled JavaScript by default. Use `--no-minify` for readable generated JavaScript, full names in stack traces, or byte-stable output with the same SDK:
+
+```bash
+bun x cre-compile src/workflow.ts dist/workflow.wasm --no-minify
+```
+
+Minification changes the WASM bytes, so the first rebuild after upgrading to a minifying SDK gets a new workflow ID.
+
 These restrictions apply to every file in a TypeScript project that imports `@chainlink/cre-sdk`. If your project also typechecks Node.js tooling (deploy scripts, config generators, tests), you can disable the type restrictions via the `@chainlink/cre-sdk/unrestricted` entry — see [Disabling Type Restrictions](https://github.com/smartcontractkit/cre-sdk-typescript#disabling-type-restrictions-monorepos) in the repository README. Runtime enforcement during `cre compile` is unaffected by that opt-out.
 
 ## Getting Started

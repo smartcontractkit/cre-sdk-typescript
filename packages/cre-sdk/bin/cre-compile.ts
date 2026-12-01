@@ -3,6 +3,7 @@
 import { main as compileWorkflow } from "../scripts/src/compile-workflow";
 import { parseCompileFlags } from "@chainlink/cre-sdk-javy-plugin/scripts/parse-compile-flags";
 import {
+  noMinifyFlag,
   parseCompileCliArgs,
   skipTypeChecksFlag,
 } from "../scripts/src/compile-cli-args";
@@ -16,16 +17,18 @@ const main = async () => {
   let inputPath: string | undefined;
   let outputPathArg: string | undefined;
   let skipTypeChecks = false;
+  let minify = true;
 
   try {
     const parsed = parseCompileCliArgs(rest);
     inputPath = parsed.inputPath;
     outputPathArg = parsed.outputPath;
     skipTypeChecks = parsed.skipTypeChecks;
+    minify = parsed.minify;
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
     console.error(
-      `Usage: cre-compile [--plugin <path>] [--cre-exports <crate-dir>]... <path/to/workflow.ts> [path/to/output.wasm] [${skipTypeChecksFlag}]`,
+      `Usage: cre-compile [--plugin <path>] [--cre-exports <crate-dir>]... <path/to/workflow.ts> [path/to/output.wasm] [${skipTypeChecksFlag}] [${noMinifyFlag}]`,
     );
     process.exit(1);
   }
@@ -37,7 +40,7 @@ const main = async () => {
 
   if (!inputPath) {
     console.error(
-      `Usage: cre-compile [--plugin <path>] [--cre-exports <crate-dir>]... <path/to/workflow.ts> [path/to/output.wasm] [${skipTypeChecksFlag}]`,
+      `Usage: cre-compile [--plugin <path>] [--cre-exports <crate-dir>]... <path/to/workflow.ts> [path/to/output.wasm] [${skipTypeChecksFlag}] [${noMinifyFlag}]`,
     );
     console.error("Examples:");
     console.error("  cre-compile src/standard_tests/secrets/test.ts");
@@ -47,11 +50,15 @@ const main = async () => {
     console.error(
       `  cre-compile src/standard_tests/secrets/test.ts .temp/standard_tests/secrets/test.wasm ${skipTypeChecksFlag}`,
     );
+    console.error(
+      `  cre-compile src/standard_tests/secrets/test.ts .temp/standard_tests/secrets/test.wasm ${noMinifyFlag}`,
+    );
     process.exit(1);
   }
 
   await compileWorkflow(inputPath, outputPathArg, {
     skipTypeChecks,
+    minify,
     creExports: creExports.length > 0 ? creExports : undefined,
     plugin,
   });
