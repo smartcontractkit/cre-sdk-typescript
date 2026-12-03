@@ -11,8 +11,8 @@ import { z } from 'zod'
 
 // --- Region schemas (source of truth) ---
 
-export const REGIONS = ['us-west-2'] as const
-export const NITRO_REGIONS = ['us-west-2'] as const
+export const REGIONS = ['us-west-2', 'us-east-2'] as const
+export const NITRO_REGIONS = ['us-west-2', 'us-east-2'] as const
 
 const regionSchema = z.enum(REGIONS, {
 	message: `unknown region; expected one of: ${REGIONS.join(', ')}`,
