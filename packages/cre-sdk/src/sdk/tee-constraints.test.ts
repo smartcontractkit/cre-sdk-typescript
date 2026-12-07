@@ -32,6 +32,24 @@ describe('teeConstraintSchema', () => {
 		expect(teeConstraintSchema.parse([{ tee: 'nitro' }])).toEqual([{ tee: 'nitro' }])
 	})
 
+	test('accepts us-east-2 in anyTee form', () => {
+		expect(teeConstraintSchema.parse({ regions: ['us-east-2'] })).toEqual({
+			regions: ['us-east-2'],
+		})
+	})
+
+	test('accepts us-east-2 in nitro binding', () => {
+		expect(teeConstraintSchema.parse([{ tee: 'nitro', regions: ['us-east-2'] }])).toEqual([
+			{ tee: 'nitro', regions: ['us-east-2'] },
+		])
+	})
+
+	test('accepts both supported regions together', () => {
+		expect(teeConstraintSchema.parse({ regions: ['us-west-2', 'us-east-2'] })).toEqual({
+			regions: ['us-west-2', 'us-east-2'],
+		})
+	})
+
 	test('rejects unknown region in anyTee form', () => {
 		expect(() => teeConstraintSchema.parse({ regions: ['mars-central-1'] })).toThrow(ZodError)
 	})
@@ -110,6 +128,21 @@ describe('buildTeeRequirements', () => {
 					case: 'teeTypesAndRegions',
 					value: create(TeeTypesAndRegionsSchema, {
 						teeTypeAndRegions: [{ type: TeeType.AWS_NITRO, regions: ['us-west-2'] }],
+					}),
+				},
+			}),
+		})
+		expect(toBinary(RequirementsSchema, result)).toEqual(toBinary(RequirementsSchema, expected))
+	})
+
+	test('oneOfTees nitro with us-east-2 produces teeTypesAndRegions', () => {
+		const result = buildTeeRequirements([{ tee: 'nitro', regions: ['us-east-2'] }])
+		const expected = create(RequirementsSchema, {
+			tee: create(TeeSchema, {
+				item: {
+					case: 'teeTypesAndRegions',
+					value: create(TeeTypesAndRegionsSchema, {
+						teeTypeAndRegions: [{ type: TeeType.AWS_NITRO, regions: ['us-east-2'] }],
 					}),
 				},
 			}),
