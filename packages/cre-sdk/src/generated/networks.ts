@@ -261,6 +261,7 @@ import testnet_evm_polygon_testnet_tatara from './chain-selectors/testnet/evm/po
 import testnet_evm_private_testnet_andesite from './chain-selectors/testnet/evm/private-testnet-andesite'
 import testnet_evm_private_testnet_basalt from './chain-selectors/testnet/evm/private-testnet-basalt'
 import testnet_evm_private_testnet_granite from './chain-selectors/testnet/evm/private-testnet-granite'
+import testnet_evm_private_testnet_lignite from './chain-selectors/testnet/evm/private-testnet-lignite'
 import testnet_evm_private_testnet_mica from './chain-selectors/testnet/evm/private-testnet-mica'
 import testnet_evm_private_testnet_obsidian from './chain-selectors/testnet/evm/private-testnet-obsidian'
 import testnet_evm_private_testnet_opala from './chain-selectors/testnet/evm/private-testnet-opala'
@@ -277,6 +278,7 @@ import testnet_evm_stable_testnet from './chain-selectors/testnet/evm/stable-tes
 import testnet_evm_story_testnet from './chain-selectors/testnet/evm/story-testnet'
 import testnet_evm_superseed_testnet from './chain-selectors/testnet/evm/superseed-testnet'
 import testnet_evm_t_rex_testnet from './chain-selectors/testnet/evm/t-rex-testnet'
+import testnet_evm_t_rex_testnet_zenith from './chain-selectors/testnet/evm/t-rex-testnet-zenith'
 import testnet_evm_tac_testnet from './chain-selectors/testnet/evm/tac-testnet'
 import testnet_evm_telos_evm_testnet from './chain-selectors/testnet/evm/telos-evm-testnet'
 import testnet_evm_tempo_testnet from './chain-selectors/testnet/evm/tempo-testnet'
@@ -292,6 +294,7 @@ import testnet_evm_xlayer_testnet from './chain-selectors/testnet/evm/xlayer-tes
 import testnet_evm_zero_g_testnet_galileo from './chain-selectors/testnet/evm/zero-g-testnet-galileo'
 import testnet_evm_zircuit_testnet_garfield from './chain-selectors/testnet/evm/zircuit-testnet-garfield'
 import testnet_evm_zklink_nova_testnet from './chain-selectors/testnet/evm/zklink.nova-testnet'
+import testnet_evm_zksync_testnet from './chain-selectors/testnet/evm/zksync-testnet'
 import testnet_evm_zora_testnet from './chain-selectors/testnet/evm/zora-testnet'
 import testnet_solana_solana_devnet from './chain-selectors/testnet/solana/solana-devnet'
 import testnet_solana_solana_testnet from './chain-selectors/testnet/solana/solana-testnet'
@@ -352,6 +355,7 @@ export const allNetworks: NetworkInfo[] = [
 	mainnet_evm_hedera_mainnet,
 	testnet_evm_hedera_testnet,
 	testnet_evm_ethereum_testnet_sepolia_zksync_1,
+	testnet_evm_zksync_testnet,
 	mainnet_evm_filecoin_mainnet,
 	mainnet_evm_ethereum_mainnet_zksync_1,
 	testnet_evm_cronos_testnet,
@@ -556,6 +560,7 @@ export const allNetworks: NetworkInfo[] = [
 	testnet_evm_zklink_nova_testnet,
 	testnet_evm_codex_testnet,
 	mainnet_evm_nexon_stage,
+	testnet_evm_t_rex_testnet_zenith,
 	testnet_evm_ethereum_testnet_sepolia_arbitrum_1_treasure_1,
 	testnet_evm_treasure_testnet_topaz,
 	mainnet_evm_ethereum_mainnet_arbitrum_1_treasure_1,
@@ -580,6 +585,7 @@ export const allNetworks: NetworkInfo[] = [
 	testnet_evm_private_testnet_rhyolite,
 	testnet_evm_private_testnet_pumice,
 	mainnet_evm_dtcc_mainnet_appchain,
+	testnet_evm_private_testnet_lignite,
 	testnet_evm_tron_testnet_shasta_evm,
 	testnet_evm_tron_devnet_evm,
 	testnet_evm_tron_testnet_nile_evm,
@@ -754,6 +760,7 @@ export const testnet = {
 		testnet_evm_cronos_testnet_zkevm_1,
 		testnet_evm_hedera_testnet,
 		testnet_evm_ethereum_testnet_sepolia_zksync_1,
+		testnet_evm_zksync_testnet,
 		testnet_evm_cronos_testnet,
 		testnet_evm_near_testnet,
 		testnet_evm_ethereum_testnet_goerli_optimism_1,
@@ -875,6 +882,7 @@ export const testnet = {
 		testnet_evm_bitcoin_testnet_sepolia_bob_1,
 		testnet_evm_zklink_nova_testnet,
 		testnet_evm_codex_testnet,
+		testnet_evm_t_rex_testnet_zenith,
 		testnet_evm_ethereum_testnet_sepolia_arbitrum_1_treasure_1,
 		testnet_evm_treasure_testnet_topaz,
 		testnet_evm_jovay_testnet,
@@ -893,6 +901,7 @@ export const testnet = {
 		testnet_evm_private_testnet_quartzite,
 		testnet_evm_private_testnet_rhyolite,
 		testnet_evm_private_testnet_pumice,
+		testnet_evm_private_testnet_lignite,
 		testnet_evm_tron_testnet_shasta_evm,
 		testnet_evm_tron_devnet_evm,
 		testnet_evm_tron_testnet_nile_evm,
@@ -1059,6 +1068,7 @@ export const testnetBySelector = new Map<bigint, NetworkInfo>([
 	[3842103497652714138n, testnet_evm_cronos_testnet_zkevm_1],
 	[222782988166878823n, testnet_evm_hedera_testnet],
 	[6898391096552792247n, testnet_evm_ethereum_testnet_sepolia_zksync_1],
+	[17975710984556125607n, testnet_evm_zksync_testnet],
 	[2995292832068775165n, testnet_evm_cronos_testnet],
 	[5061593697262339000n, testnet_evm_near_testnet],
 	[2664363617261496610n, testnet_evm_ethereum_testnet_goerli_optimism_1],
@@ -1180,6 +1190,7 @@ export const testnetBySelector = new Map<bigint, NetworkInfo>([
 	[5535534526963509396n, testnet_evm_bitcoin_testnet_sepolia_bob_1],
 	[5837261596322416298n, testnet_evm_zklink_nova_testnet],
 	[7225665875429174318n, testnet_evm_codex_testnet],
+	[4611245740287073885n, testnet_evm_t_rex_testnet_zenith],
 	[10443705513486043421n, testnet_evm_ethereum_testnet_sepolia_arbitrum_1_treasure_1],
 	[3676916124122457866n, testnet_evm_treasure_testnet_topaz],
 	[945045181441419236n, testnet_evm_jovay_testnet],
@@ -1198,6 +1209,7 @@ export const testnetBySelector = new Map<bigint, NetworkInfo>([
 	[4175996748267305081n, testnet_evm_private_testnet_quartzite],
 	[604447335222770945n, testnet_evm_private_testnet_rhyolite],
 	[1564738277398880633n, testnet_evm_private_testnet_pumice],
+	[16138070312089718605n, testnet_evm_private_testnet_lignite],
 	[13231703482326770598n, testnet_evm_tron_testnet_shasta_evm],
 	[13231703482326770600n, testnet_evm_tron_devnet_evm],
 	[2052925811360307749n, testnet_evm_tron_testnet_nile_evm],
@@ -1365,6 +1377,7 @@ export const testnetByName = new Map<string, NetworkInfo>([
 	['cronos-testnet-zkevm-1', testnet_evm_cronos_testnet_zkevm_1],
 	['hedera-testnet', testnet_evm_hedera_testnet],
 	['ethereum-testnet-sepolia-zksync-1', testnet_evm_ethereum_testnet_sepolia_zksync_1],
+	['zksync-testnet', testnet_evm_zksync_testnet],
 	['cronos-testnet', testnet_evm_cronos_testnet],
 	['near-testnet', testnet_evm_near_testnet],
 	['ethereum-testnet-goerli-optimism-1', testnet_evm_ethereum_testnet_goerli_optimism_1],
@@ -1498,6 +1511,7 @@ export const testnetByName = new Map<string, NetworkInfo>([
 	['bitcoin-testnet-sepolia-bob-1', testnet_evm_bitcoin_testnet_sepolia_bob_1],
 	['zklink_nova-testnet', testnet_evm_zklink_nova_testnet],
 	['codex-testnet', testnet_evm_codex_testnet],
+	['t-rex-testnet-zenith', testnet_evm_t_rex_testnet_zenith],
 	[
 		'ethereum-testnet-sepolia-arbitrum-1-treasure-1',
 		testnet_evm_ethereum_testnet_sepolia_arbitrum_1_treasure_1,
@@ -1519,6 +1533,7 @@ export const testnetByName = new Map<string, NetworkInfo>([
 	['private-testnet-quartzite', testnet_evm_private_testnet_quartzite],
 	['private-testnet-rhyolite', testnet_evm_private_testnet_rhyolite],
 	['private-testnet-pumice', testnet_evm_private_testnet_pumice],
+	['private-testnet-lignite', testnet_evm_private_testnet_lignite],
 	['tron-testnet-shasta-evm', testnet_evm_tron_testnet_shasta_evm],
 	['tron-devnet-evm', testnet_evm_tron_devnet_evm],
 	['tron-testnet-nile-evm', testnet_evm_tron_testnet_nile_evm],
@@ -1689,6 +1704,7 @@ export const testnetBySelectorByFamily = {
 		[3842103497652714138n, testnet_evm_cronos_testnet_zkevm_1],
 		[222782988166878823n, testnet_evm_hedera_testnet],
 		[6898391096552792247n, testnet_evm_ethereum_testnet_sepolia_zksync_1],
+		[17975710984556125607n, testnet_evm_zksync_testnet],
 		[2995292832068775165n, testnet_evm_cronos_testnet],
 		[5061593697262339000n, testnet_evm_near_testnet],
 		[2664363617261496610n, testnet_evm_ethereum_testnet_goerli_optimism_1],
@@ -1810,6 +1826,7 @@ export const testnetBySelectorByFamily = {
 		[5535534526963509396n, testnet_evm_bitcoin_testnet_sepolia_bob_1],
 		[5837261596322416298n, testnet_evm_zklink_nova_testnet],
 		[7225665875429174318n, testnet_evm_codex_testnet],
+		[4611245740287073885n, testnet_evm_t_rex_testnet_zenith],
 		[10443705513486043421n, testnet_evm_ethereum_testnet_sepolia_arbitrum_1_treasure_1],
 		[3676916124122457866n, testnet_evm_treasure_testnet_topaz],
 		[945045181441419236n, testnet_evm_jovay_testnet],
@@ -1828,6 +1845,7 @@ export const testnetBySelectorByFamily = {
 		[4175996748267305081n, testnet_evm_private_testnet_quartzite],
 		[604447335222770945n, testnet_evm_private_testnet_rhyolite],
 		[1564738277398880633n, testnet_evm_private_testnet_pumice],
+		[16138070312089718605n, testnet_evm_private_testnet_lignite],
 		[13231703482326770598n, testnet_evm_tron_testnet_shasta_evm],
 		[13231703482326770600n, testnet_evm_tron_devnet_evm],
 		[2052925811360307749n, testnet_evm_tron_testnet_nile_evm],
@@ -2009,6 +2027,7 @@ export const testnetByNameByFamily = {
 		['cronos-testnet-zkevm-1', testnet_evm_cronos_testnet_zkevm_1],
 		['hedera-testnet', testnet_evm_hedera_testnet],
 		['ethereum-testnet-sepolia-zksync-1', testnet_evm_ethereum_testnet_sepolia_zksync_1],
+		['zksync-testnet', testnet_evm_zksync_testnet],
 		['cronos-testnet', testnet_evm_cronos_testnet],
 		['near-testnet', testnet_evm_near_testnet],
 		['ethereum-testnet-goerli-optimism-1', testnet_evm_ethereum_testnet_goerli_optimism_1],
@@ -2145,6 +2164,7 @@ export const testnetByNameByFamily = {
 		['bitcoin-testnet-sepolia-bob-1', testnet_evm_bitcoin_testnet_sepolia_bob_1],
 		['zklink_nova-testnet', testnet_evm_zklink_nova_testnet],
 		['codex-testnet', testnet_evm_codex_testnet],
+		['t-rex-testnet-zenith', testnet_evm_t_rex_testnet_zenith],
 		[
 			'ethereum-testnet-sepolia-arbitrum-1-treasure-1',
 			testnet_evm_ethereum_testnet_sepolia_arbitrum_1_treasure_1,
@@ -2166,6 +2186,7 @@ export const testnetByNameByFamily = {
 		['private-testnet-quartzite', testnet_evm_private_testnet_quartzite],
 		['private-testnet-rhyolite', testnet_evm_private_testnet_rhyolite],
 		['private-testnet-pumice', testnet_evm_private_testnet_pumice],
+		['private-testnet-lignite', testnet_evm_private_testnet_lignite],
 		['tron-testnet-shasta-evm', testnet_evm_tron_testnet_shasta_evm],
 		['tron-devnet-evm', testnet_evm_tron_devnet_evm],
 		['tron-testnet-nile-evm', testnet_evm_tron_testnet_nile_evm],
