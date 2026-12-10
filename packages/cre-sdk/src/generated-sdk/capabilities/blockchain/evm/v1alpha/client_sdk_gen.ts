@@ -189,6 +189,7 @@ export class ClientCapability {
 		'tac-testnet': 9488606126177218005n,
 		'tempo-testnet-moderato': 8457817439310187923n,
 		'xlayer-testnet': 10212741611335999305n,
+		'zksync-testnet': 17975710984556125607n,
 	} as const
 
 	constructor(private readonly ChainSelector: bigint) {}
