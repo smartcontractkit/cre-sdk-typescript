@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { createExtensionAccessor } from './validate-extension'
 
 const greetSchema = z.object({
-	greet: z.function().args().returns(z.string()),
+	greet: z.function({ input: [], output: z.string() }),
 })
 
 describe('createExtensionAccessor', () => {
