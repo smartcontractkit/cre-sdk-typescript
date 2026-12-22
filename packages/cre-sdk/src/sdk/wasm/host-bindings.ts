@@ -2,38 +2,22 @@ import { Mode } from '@cre/generated/sdk/v1alpha/sdk_pb'
 import { z } from 'zod'
 
 // Zod schema for validating global host functions
+const bytesSchema = z.union([z.instanceof(Uint8Array), z.custom<Uint8Array<ArrayBufferLike>>()])
+
 export const globalHostBindingsSchema = z.object({
-	switchModes: z.function().args(z.nativeEnum(Mode)).returns(z.void()),
-	setRandomMode: z.function().args(z.nativeEnum(Mode)).returns(z.void()),
-	log: z.function().args(z.string()).returns(z.void()),
-	sendResponse: z
-		.function()
-		.args(z.union([z.instanceof(Uint8Array), z.custom<Uint8Array<ArrayBufferLike>>()]))
-		.returns(z.number()),
-	versionV2: z.function().args().returns(z.void()),
-	callCapability: z
-		.function()
-		.args(z.union([z.instanceof(Uint8Array), z.custom<Uint8Array<ArrayBufferLike>>()]))
-		.returns(z.number()),
-	awaitCapabilities: z
-		.function()
-		.args(z.union([z.instanceof(Uint8Array), z.custom<Uint8Array<ArrayBufferLike>>()]), z.number())
-		.returns(z.union([z.instanceof(Uint8Array), z.custom<Uint8Array<ArrayBufferLike>>()])),
-	getSecrets: z
-		.function()
-		.args(z.union([z.instanceof(Uint8Array), z.custom<Uint8Array<ArrayBufferLike>>()]), z.number())
-		.returns(z.any()),
-	awaitSecrets: z
-		.function()
-		.args(z.union([z.instanceof(Uint8Array), z.custom<Uint8Array<ArrayBufferLike>>()]), z.number())
-		.returns(z.union([z.instanceof(Uint8Array), z.custom<Uint8Array<ArrayBufferLike>>()])),
-	getWasiArgs: z.function().args().returns(z.string()),
-	now: z.function().args().returns(z.number()),
-	emitMetric: z
-		.function()
-		.args(z.union([z.instanceof(Uint8Array), z.custom<Uint8Array<ArrayBufferLike>>()]))
-		.returns(z.number()),
-	sleep: z.function().args(z.number()).returns(z.void()),
+	switchModes: z.function({ input: [z.nativeEnum(Mode)], output: z.void() }),
+	setRandomMode: z.function({ input: [z.nativeEnum(Mode)], output: z.void() }),
+	log: z.function({ input: [z.string()], output: z.void() }),
+	sendResponse: z.function({ input: [bytesSchema], output: z.number() }),
+	versionV2: z.function({ input: [], output: z.void() }),
+	callCapability: z.function({ input: [bytesSchema], output: z.number() }),
+	awaitCapabilities: z.function({ input: [bytesSchema, z.number()], output: bytesSchema }),
+	getSecrets: z.function({ input: [bytesSchema, z.number()], output: z.any() }),
+	awaitSecrets: z.function({ input: [bytesSchema, z.number()], output: bytesSchema }),
+	getWasiArgs: z.function({ input: [], output: z.string() }),
+	now: z.function({ input: [], output: z.number() }),
+	emitMetric: z.function({ input: [bytesSchema], output: z.number() }),
+	sleep: z.function({ input: [z.number()], output: z.void() }),
 })
 
 type GlobalHostBindingsMap = z.infer<typeof globalHostBindingsSchema>
