@@ -122,9 +122,9 @@ export const main = async (
 
 		// Bundle into the final file (overwrite)
 		if (parsedMinify) {
-			await $`bun build ${resolvedOutput} --bundle --minify --outfile=${resolvedOutput}`
+			await $`bun build ${resolvedOutput} --bundle --minify --outfile=${resolvedOutput} --allow-overwrite`
 		} else {
-			await $`bun build ${resolvedOutput} --bundle --outfile=${resolvedOutput}`
+			await $`bun build ${resolvedOutput} --bundle --outfile=${resolvedOutput} --allow-overwrite`
 		}
 
 		console.info(`✅ Built: ${resolvedOutput}`)
