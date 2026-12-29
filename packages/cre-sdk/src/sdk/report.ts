@@ -592,11 +592,14 @@ export class Report {
 
 		const configDigest =
 			reportContext.length >= 32 ? reportContext.slice(0, 32) : new Uint8Array(32)
+		// OCR RawReportContext: bytes 59-62 hold SeqNr as a big-endian uint32.
 		const seqNr =
-			reportContext.length >= 40
-				? new DataView(reportContext.buffer, reportContext.byteOffset + 32, 8).getBigUint64(
-						0,
-						false,
+			reportContext.length >= 63
+				? BigInt(
+						new DataView(reportContext.buffer, reportContext.byteOffset + 59, 4).getUint32(
+							0,
+							false,
+						),
 					)
 				: 0n
 		const reportResponse = create(ReportResponseSchema, {

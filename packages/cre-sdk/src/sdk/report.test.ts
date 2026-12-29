@@ -28,7 +28,7 @@ const rawReport = decodeHex(
 
 const reportBody = 'Hello, World!'
 const reportExecID = '0d46e9e05b28a322cd96c94f1f60c236a1b52bd446d98396f1a84afae388836a'
-const reportSeqNr = 0n
+const reportSeqNr = 0x01612bcbn
 const reportDigest = reportContext.subarray(0, 32)
 const reportDONID = 1
 const reportDONCfgVer = 1

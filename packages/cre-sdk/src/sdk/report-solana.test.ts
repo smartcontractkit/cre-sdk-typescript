@@ -306,6 +306,7 @@ describe('Report Parse with solana encoder', () => {
 		const sigs = await don.sign(2, 0)
 		const report = await parse(sigs)
 
+		expect(report.seqNr()).toBe(13628475n)
 		const accepted = report.x_generatedCodeOnly_unwrap().sigs
 		expect(accepted).toHaveLength(2)
 		expect(accepted[0].signature).toEqual(sigs[0])
